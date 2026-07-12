@@ -1,0 +1,438 @@
+<title>Cara B · Tu mapa de identidad auditiva</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f4f3f7;
+    --surface: #fdfcfe;
+    --surface-2: #edeaf3;
+    --ink: #221c38;
+    --ink-soft: #6d6786;
+    --line: #dcd8e6;
+    --accent: #a5651a;
+    --accent-bright: #b97a2a;
+    --on-accent: #fffaf2;
+    --bar: #a79fc4;
+    --bar-dim: #cfcadd;
+    --focus: #5b4bb5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14111f;
+      --surface: #1d1930;
+      --surface-2: #241f3a;
+      --ink: #efeaf4;
+      --ink-soft: #a49dbd;
+      --line: #322c49;
+      --accent: #e2a04a;
+      --accent-bright: #efb463;
+      --on-accent: #1c1206;
+      --bar: #6f668f;
+      --bar-dim: #3a3355;
+      --focus: #c9bfff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14111f;
+    --surface: #1d1930;
+    --surface-2: #241f3a;
+    --ink: #efeaf4;
+    --ink-soft: #a49dbd;
+    --line: #322c49;
+    --accent: #e2a04a;
+    --accent-bright: #efb463;
+    --on-accent: #1c1206;
+    --bar: #6f668f;
+    --bar-dim: #3a3355;
+    --focus: #c9bfff;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f3f7;
+    --surface: #fdfcfe;
+    --surface-2: #edeaf3;
+    --ink: #221c38;
+    --ink-soft: #6d6786;
+    --line: #dcd8e6;
+    --accent: #a5651a;
+    --accent-bright: #b97a2a;
+    --on-accent: #fffaf2;
+    --bar: #a79fc4;
+    --bar-dim: #cfcadd;
+    --focus: #5b4bb5;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.2rem 1.4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4.2rem;
+  }
+
+  a { color: var(--accent-bright); }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .wordmark {
+    font-family: Georgia, "Palatino Linotype", "Iowan Old Style", serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+  }
+  .wordmark .flip { color: var(--accent-bright); }
+  .proto-tag {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- type ---------- */
+  .eyebrow {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-family: Georgia, "Palatino Linotype", "Iowan Old Style", serif;
+    font-size: clamp(2rem, 5.6vw, 2.85rem);
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0 0 1.1rem;
+  }
+  .sub {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 34rem;
+    margin: 0 0 2rem;
+  }
+
+  /* ---------- buttons & form ---------- */
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--on-accent);
+    border: none;
+    border-radius: 6px;
+    padding: 0.78rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-bright); }
+
+  .cta-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.6rem;
+  }
+  .cta-form input[type="email"] {
+    flex: 1 1 220px;
+    padding: 0.75rem 0.9rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .cta-form input[type="email"]::placeholder { color: var(--ink-soft); }
+  .privacy {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-top: 0.7rem;
+  }
+  .confirm {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin-top: 1.6rem;
+    font-size: 1rem;
+  }
+
+  /* ---------- lecturas ---------- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.5rem 1.6rem 1.6rem;
+  }
+  .cards { display: flex; flex-direction: column; gap: 1.1rem; }
+  .card .eyebrow { margin-bottom: 0.75rem; }
+  .lectura {
+    font-family: Georgia, "Palatino Linotype", "Iowan Old Style", serif;
+    font-size: 1.22rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .mapa-note {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin: 1.4rem 0 0;
+    max-width: 32rem;
+  }
+
+  /* ---------- bars viz ---------- */
+  .viz { margin: 1.1rem 0 1.3rem; }
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 64px;
+  }
+  .bar {
+    flex: 1;
+    background: var(--bar);
+    border-radius: 2px 2px 0 0;
+    min-height: 2px;
+    transform-origin: bottom;
+  }
+  .bar.silent { background: var(--bar-dim); }
+  .bar.return { background: var(--accent); }
+  .viz-caption {
+    display: flex;
+    justify-content: space-between;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 0.45rem;
+  }
+  .viz-caption .silence-label { color: var(--accent-bright); }
+
+  /* ---------- atributos ---------- */
+  .attrs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  @media (max-width: 540px) { .attrs { grid-template-columns: 1fr; } }
+  .attr {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 1.3rem 1.4rem;
+  }
+  .attr h3 {
+    font-family: Georgia, "Palatino Linotype", "Iowan Old Style", serif;
+    font-size: 1.06rem;
+    margin: 0 0 0.4rem;
+  }
+  .attr p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- cta section ---------- */
+  .cta-section h2 {
+    font-family: Georgia, "Palatino Linotype", "Iowan Old Style", serif;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 1.4rem;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  /* ---------- motion ---------- */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise 0.7s ease-out forwards; }
+  .rise.d1 { animation-delay: 0.08s; }
+  .rise.d2 { animation-delay: 0.16s; }
+  .rise.d3 { animation-delay: 0.24s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  .bar { animation: grow 0.5s ease-out backwards; }
+  @keyframes grow { from { transform: scaleY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .rise, .bar { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="rise">
+    <div class="wordmark">Cara <span class="flip">B</span></div>
+    <div class="proto-tag">Acceso anticipado</div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow rise d1">Tu mapa de identidad auditiva</p>
+    <h1 id="headline" class="rise d1">Tu música sabe cómo estás antes que tú.</h1>
+    <p id="sub" class="sub rise d2">Un mapa de lo que tu forma de escuchar dice de ti. Para verte. Para entenderte. Para llevarlo a donde quieras.</p>
+    <a id="heroCta" class="btn rise d3" href="#cta">Quiero ver mi mapa</a>
+  </section>
+
+  <section class="mapa">
+    <p class="eyebrow">Así se ve una lectura de tu mapa</p>
+    <div class="cards">
+      <article class="card">
+        <p class="eyebrow">Lectura 01 · Madrugadas · 2:14 a.m.</p>
+        <p class="lectura">"En las madrugadas de los últimos tres meses volviste a la música que escuchabas a los dieciocho. Cuando algo te pesa no buscas canciones nuevas: buscas las que ya conoces de memoria."</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Lectura 02 · El silencio también es dato</p>
+        <div class="viz" role="img" aria-label="Gráfica de actividad de escucha semanal. Hay un período casi sin actividad entre el 3 y el 22 de marzo, y luego un regreso marcado.">
+          <div class="bars" id="bars"></div>
+          <div class="viz-caption">
+            <span>ene</span>
+            <span class="silence-label">3 al 22 mar · silencio</span>
+            <span>jun</span>
+          </div>
+        </div>
+        <p class="lectura">"Entre el 3 y el 22 de marzo casi no escuchaste nada. Tu música volvió un martes, con un álbum completo escuchado de principio a fin."</p>
+      </article>
+    </div>
+    <p class="mapa-note">Esto no es tu recuento de minutos ni tu artista del año. Es cómo escuchas, leído como señal de cómo estás.</p>
+  </section>
+
+  <section class="attrs-section">
+    <p class="eyebrow">Tuyo, en tus términos</p>
+    <div class="attrs">
+      <div class="attr">
+        <h3>Tú lo curas</h3>
+        <p>Ves tu mapa primero y decides qué entra. Nada se comparte sin que tú lo apruebes.</p>
+      </div>
+      <div class="attr">
+        <h3>Se queda contigo</h3>
+        <p>Tu mapa es tuyo. Si decides llevarlo a terapia, queda protegido por la misma confidencialidad de todo lo que dices en sesión.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="cta">
+    <h2 id="ctaTitle">Sé de los primeros en ver tu mapa.</h2>
+    <form class="cta-form" id="form">
+      <label for="email" class="sr-only" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Tu correo</label>
+      <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+      <button type="submit" class="btn" id="ctaBtn">Quiero ver mi mapa</button>
+    </form>
+    <p class="privacy" id="privacyLine">Solo tu correo. Sin spam, sin compartirlo con nadie.</p>
+    <div class="confirm" id="confirm" role="status" hidden></div>
+  </section>
+
+  <footer>
+    <span>Prototipo de marketing · Design Thinking, MISO Uniandes · No es un producto real de Spotify.</span>
+    <span id="variantLine">Variante A · <a href="#" id="toggleVariant">ver variante B</a></span>
+  </footer>
+
+</div>
+
+<script>
+  var VARIANTS = {
+    a: {
+      tag: "A",
+      headline: "Tu música sabe cómo estás antes que tú.",
+      sub: "Un mapa de lo que tu forma de escuchar dice de ti. Para verte. Para entenderte. Para llevarlo a donde quieras.",
+      cta: "Quiero ver mi mapa",
+      ctaTitle: "Sé de los primeros en ver tu mapa.",
+      confirm: "Listo. Te avisamos cuando tu mapa esté listo para verte.",
+      other: "B"
+    },
+    b: {
+      tag: "B",
+      headline: "Dale a tu terapeuta el contexto que hoy toma meses en construir.",
+      sub: "Un mapa de tu identidad auditiva que llevas a tus primeras sesiones. Menos tiempo explicando quién eres, más tiempo trabajando en lo que importa.",
+      cta: "Quiero llevarlo a terapia",
+      ctaTitle: "Llega a tu primera sesión con tu mapa listo.",
+      confirm: "Listo. Te avisamos cuando puedas llevarlo a tu primera sesión.",
+      other: "A"
+    }
+  };
+
+  var current = "a";
+
+  function getInitialVariant() {
+    var q = window.location.search.toLowerCase();
+    var h = window.location.hash.toLowerCase();
+    if (q.indexOf("v=b") !== -1 || h === "#b") { return "b"; }
+    return "a";
+  }
+
+  function applyVariant(key) {
+    current = key;
+    var v = VARIANTS[key];
+    document.getElementById("headline").textContent = v.headline;
+    document.getElementById("sub").textContent = v.sub;
+    document.getElementById("heroCta").textContent = v.cta;
+    document.getElementById("ctaBtn").textContent = v.cta;
+    document.getElementById("ctaTitle").textContent = v.ctaTitle;
+    document.getElementById("variantLine").innerHTML =
+      "Variante " + v.tag + ' · <a href="#" id="toggleVariant">ver variante ' + v.other + "</a>";
+    bindToggle();
+  }
+
+  function bindToggle() {
+    document.getElementById("toggleVariant").addEventListener("click", function (e) {
+      e.preventDefault();
+      applyVariant(current === "a" ? "b" : "a");
+    });
+  }
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var box = document.getElementById("confirm");
+    box.textContent = VARIANTS[current].confirm;
+    box.hidden = false;
+    this.hidden = true;
+    document.getElementById("privacyLine").hidden = true;
+  });
+
+  // Barras de actividad: semanas de enero a junio, con el silencio de marzo.
+  var HEIGHTS = [
+    0.55, 0.70, 0.62, 0.80, 0.66, 0.74, 0.60, 0.68, 0.52, 0.44,
+    0.30, 0.07, 0.05, 0.06, 0.88, 0.70, 0.62, 0.75, 0.68, 0.72,
+    0.60, 0.66, 0.58, 0.70, 0.64, 0.61
+  ];
+  var SILENT = { 11: true, 12: true, 13: true };
+  var RETURN_BAR = 14;
+
+  var wrap = document.getElementById("bars");
+  for (var i = 0; i < HEIGHTS.length; i++) {
+    var bar = document.createElement("div");
+    bar.className = "bar" + (SILENT[i] ? " silent" : "") + (i === RETURN_BAR ? " return" : "");
+    bar.style.height = Math.round(HEIGHTS[i] * 100) + "%";
+    bar.style.animationDelay = (0.3 + i * 0.02) + "s";
+    wrap.appendChild(bar);
+  }
+
+  applyVariant(getInitialVariant());
+</script>
