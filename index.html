@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Cara B · Tu mapa de identidad auditiva</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -351,7 +352,6 @@
 
   <footer>
     <span>Prototipo de marketing · Design Thinking, MISO Uniandes · No es un producto real de Spotify.</span>
-    <span id="variantLine">Variante A · <a href="#" id="toggleVariant">ver variante B</a></span>
   </footer>
 
 </div>
@@ -395,16 +395,6 @@
     document.getElementById("heroCta").textContent = v.cta;
     document.getElementById("ctaBtn").textContent = v.cta;
     document.getElementById("ctaTitle").textContent = v.ctaTitle;
-    document.getElementById("variantLine").innerHTML =
-      "Variante " + v.tag + ' · <a href="#" id="toggleVariant">ver variante ' + v.other + "</a>";
-    bindToggle();
-  }
-
-  function bindToggle() {
-    document.getElementById("toggleVariant").addEventListener("click", function (e) {
-      e.preventDefault();
-      applyVariant(current === "a" ? "b" : "a");
-    });
   }
 
   document.getElementById("form").addEventListener("submit", function (e) {
